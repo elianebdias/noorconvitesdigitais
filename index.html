@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Noor Convites Digitais</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --verde:#1D9E75;--verde-escuro:#085041;--verde-claro:#E1F5EE;
+    --verde-medio:#5DCAA5;--dourado:#BA7517;--dourado-claro:#EF9F27;
+    --dourado-palido:#FAEEDA;--branco:#FFFFFF;--cinza:#F8FAF9;
+    --borda:#9FE1CB;--texto:#085041;--muted:#4a8c74;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Jost',sans-serif;background:var(--branco);color:var(--texto);}
+
+  /* HEADER */
+  header{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 2.5rem;border-bottom:.5px solid var(--borda);background:var(--branco);position:sticky;top:0;z-index:100;}
+  .logo-wrap{display:flex;align-items:center;gap:10px;cursor:pointer;}
+  .logo-nome{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--dourado);letter-spacing:5px;}
+  .logo-sub{font-size:8px;color:var(--verde);letter-spacing:3px;font-weight:300;}
+  nav{display:flex;gap:8px;}
+  .nav-btn{padding:7px 18px;border-radius:999px;border:.5px solid var(--borda);background:var(--branco);color:var(--verde);font-size:13px;font-family:'Jost',sans-serif;cursor:pointer;transition:all .2s;}
+  .nav-btn:hover,.nav-btn.ativo{background:var(--verde);color:#fff;border-color:var(--verde);}
+  .nav-btn.admin{border-color:var(--dourado-claro);color:var(--dourado);}
+  .nav-btn.admin:hover{background:var(--dourado);color:#fff;border-color:var(--dourado);}
+
+  /* HERO */
+  .hero{text-align:center;padding:4rem 2rem 3rem;background:var(--cinza);border-bottom:.5px solid var(--borda);}
+  .hero-tag{font-size:11px;letter-spacing:4px;color:var(--verde);font-weight:300;margin-bottom:1rem;text-transform:uppercase;}
+  .hero h1{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:600;color:var(--verde-escuro);line-height:1.15;}
+  .hero h1 span{color:var(--dourado);}
+  .hero p{font-size:15px;color:var(--muted);margin:1rem auto 0;font-weight:300;max-width:480px;line-height:1.7;}
+  .hero-cta{margin-top:2rem;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .btn-main{padding:12px 32px;background:var(--verde);color:#fff;border:none;border-radius:999px;font-size:14px;font-family:'Jost',sans-serif;cursor:pointer;transition:all .2s;}
+  .btn-main:hover{background:var(--verde-escuro);}
+  .btn-ghost{padding:12px 32px;background:transparent;color:var(--verde);border:.5px solid var(--verde);border-radius:999px;font-size:14px;font-family:'Jost',sans-serif;cursor:pointer;transition:all .2s;}
+  .btn-ghost:hover{background:var(--verde-claro);}
+
+  .page{display:none;}
+  .page.active{display:block;}
+  main{max-width:960px;margin:0 auto;padding:2.5rem 1.5rem;}
+
+  /* FILTROS */
+  .filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:2rem;}
+  .filtro{padding:6px 18px;border-radius:999px;border:.5px solid var(--borda);background:var(--branco);color:var(--verde);font-size:13px;cursor:pointer;font-family:'Jost',sans-serif;transition:all .2s;}
+  .filtro.active,.filtro:hover{background:var(--verde);color:#fff;border-color:var(--verde);}
+
+  /* GRID — proporção 9:16 */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px;}
+  .card{background:var(--branco);border:.5px solid var(--borda);border-radius:16px;overflow:hidden;cursor:pointer;transition:border-color .2s,transform .2s;}
+  .card:hover{border-color:var(--verde);transform:translateY(-2px);}
+  .card-img{width:100%;aspect-ratio:9/16;background:var(--verde-claro);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
+  .card-img img{width:100%;height:100%;object-fit:cover;}
+  .card-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--verde-medio);font-size:12px;font-weight:300;letter-spacing:1px;text-align:center;padding:12px;}
+  .card-placeholder span{font-size:32px;}
+  .card-placeholder small{font-size:10px;color:var(--borda);}
+  .card-body{padding:14px;}
+  .card-cat{font-size:10px;letter-spacing:2px;color:var(--verde);font-weight:300;text-transform:uppercase;margin-bottom:4px;}
+  .card-nome{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:var(--verde-escuro);}
+  .card-preco{font-size:16px;font-weight:500;color:var(--dourado);margin-top:8px;}
+
+  /* DETALHE */
+  .back{display:inline-flex;align-items:center;gap:6px;background:none;border:none;color:var(--verde);font-size:13px;cursor:pointer;font-family:'Jost',sans-serif;margin-bottom:1.5rem;padding:0;}
+  .back:hover{color:var(--verde-escuro);}
+  .detalhe-wrap{display:grid;grid-template-columns:200px 1fr;gap:2rem;margin-bottom:2rem;}
+  .detalhe-img{width:100%;aspect-ratio:9/16;background:var(--verde-claro);border-radius:16px;border:.5px solid var(--borda);overflow:hidden;display:flex;align-items:center;justify-content:center;}
+  .detalhe-img img{width:100%;height:100%;object-fit:cover;}
+  .detalhe-nome{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--verde-escuro);}
+  .detalhe-desc{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.7;font-weight:300;}
+  .detalhe-preco{font-size:26px;font-weight:500;color:var(--dourado);margin-top:12px;}
+
+  /* FORMULÁRIO */
+  .sec-titulo{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--verde-escuro);margin-bottom:1.2rem;}
+  .campo{margin-bottom:16px;}
+  .campo label{font-size:11px;letter-spacing:2px;color:var(--verde);font-weight:300;text-transform:uppercase;display:block;margin-bottom:5px;}
+  .campo input,.campo textarea,.campo select{width:100%;padding:10px 14px;font-size:14px;border:.5px solid var(--borda);border-radius:10px;background:var(--branco);color:var(--verde-escuro);font-family:'Jost',sans-serif;transition:border-color .2s;}
+  .campo input:focus,.campo textarea:focus,.campo select:focus{outline:none;border-color:var(--verde);}
+  .campo textarea{min-height:90px;resize:vertical;}
+  .btn-full{width:100%;padding:13px;background:var(--verde);color:#fff;border:none;border-radius:999px;font-size:14px;font-family:'Jost',sans-serif;cursor:pointer;margin-top:8px;transition:background .2s;}
+  .btn-full:hover{background:var(--verde-escuro);}
+  .btn-dourado{background:var(--dourado)!important;}
+  .btn-dourado:hover{background:#7a4d0a!important;}
+  .divider{border:none;border-top:.5px solid var(--borda);margin:1.5rem 0;}
+
+  /* PAGAMENTO */
+  .pag-opcoes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.5rem;}
+  .pag-opt{border:.5px solid var(--borda);border-radius:14px;padding:1.2rem;text-align:center;cursor:pointer;transition:all .2s;background:var(--branco);}
+  .pag-opt:hover,.pag-opt.selected{border-color:var(--verde);background:var(--verde-claro);}
+  .pag-opt .pag-icon{font-size:28px;margin-bottom:6px;}
+  .pag-opt .pag-label{font-size:14px;font-weight:500;color:var(--verde-escuro);}
+  .pag-opt .pag-sub{font-size:11px;color:var(--muted);margin-top:3px;font-weight:300;}
+  .pag-box{display:none;}
+  .pag-box.active{display:block;}
+
+  .pix-box{background:var(--verde-claro);border:.5px solid var(--borda);border-radius:16px;padding:2rem;text-align:center;margin:1rem 0;}
+  .pix-label{font-size:11px;letter-spacing:2px;color:var(--verde);font-weight:300;text-transform:uppercase;}
+  .pix-valor{font-size:28px;font-weight:500;color:var(--dourado);font-family:'Cormorant Garamond',serif;margin:6px 0;}
+  .pix-chave{font-family:monospace;font-size:13px;color:var(--verde-escuro);margin:8px 0;background:#fff;padding:8px 14px;border-radius:8px;border:.5px solid var(--borda);word-break:break-all;}
+  .btn-copiar{margin:10px auto 0;display:block;padding:8px 22px;border:.5px solid var(--verde);border-radius:999px;background:#fff;color:var(--verde);font-size:13px;font-family:'Jost',sans-serif;cursor:pointer;}
+  .btn-copiar:hover{background:var(--verde-claro);}
+
+  .mp-box{background:var(--dourado-palido);border:.5px solid var(--dourado-claro);border-radius:16px;padding:2rem;text-align:center;margin:1rem 0;}
+  .mp-valor{font-size:28px;font-weight:500;color:var(--dourado);font-family:'Cormorant Garamond',serif;margin:6px 0;}
+  .mp-info{font-size:13px;color:var(--dourado);font-weight:300;line-height:1.6;}
+
+  /* STATUS PEDIDOS */
+  .pedido-card{background:var(--branco);border:.5px solid var(--borda);border-radius:14px;padding:1rem 1.25rem;margin-bottom:14px;cursor:pointer;transition:border-color .2s;}
+  .pedido-card:hover{border-color:var(--verde);}
+  .pedido-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+  .pedido-nome{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:var(--verde-escuro);}
+  .pedido-info{font-size:12px;color:var(--muted);margin-top:3px;font-weight:300;}
+  .badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:11px;}
+  .badge-verde{background:var(--verde-claro);color:var(--verde-escuro);}
+  .badge-dourado{background:var(--dourado-palido);color:var(--dourado);}
+  .badge-azul{background:#e8f0fe;color:#1a56db;}
+
+  .status-item{display:flex;gap:14px;padding:10px 0;position:relative;}
+  .status-item:not(:last-child)::after{content:'';position:absolute;left:14px;top:34px;width:1px;height:calc(100% - 6px);background:var(--borda);}
+  .status-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+  .dot-feito{background:var(--verde);color:#fff;}
+  .dot-atual{background:var(--verde-claro);color:var(--verde);border:1.5px solid var(--verde);}
+  .dot-pendente{background:#f0f0f0;color:#aaa;}
+  .status-nome{font-size:14px;font-weight:500;color:var(--verde-escuro);}
+  .status-nome.muted{color:#aaa;font-weight:300;}
+  .status-desc{font-size:12px;color:var(--verde);margin-top:2px;font-weight:300;}
+
+  .estrelas{display:flex;gap:6px;margin:8px 0;}
+  .estrela{font-size:28px;cursor:pointer;color:#ddd;transition:color .15s;}
+  .estrela.on{color:var(--dourado-claro);}
+
+  /* ADMIN */
+  .admin-header{background:var(--dourado-palido);border:.5px solid var(--dourado-claro);border-radius:14px;padding:1rem 1.5rem;margin-bottom:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+  .admin-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--dourado);}
+  .admin-tabs{display:flex;gap:8px;margin-bottom:1.5rem;border-bottom:.5px solid var(--borda);padding-bottom:1rem;}
+  .atab{padding:6px 18px;border-radius:999px;border:.5px solid var(--borda);background:var(--branco);color:var(--verde);font-size:13px;cursor:pointer;font-family:'Jost',sans-serif;}
+  .atab.active{background:var(--verde);color:#fff;border-color:var(--verde);}
+
+  .admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:2rem;}
+  .admin-card{background:var(--branco);border:.5px solid var(--borda);border-radius:14px;overflow:hidden;}
+  .admin-card-img{width:100%;aspect-ratio:9/16;background:var(--verde-claro);display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:32px;}
+  .admin-card-img img{width:100%;height:100%;object-fit:cover;}
+  .admin-card-body{padding:12px;}
+  .admin-card-nome{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:var(--verde-escuro);}
+  .admin-card-info{font-size:11px;color:var(--muted);margin-top:2px;}
+  .admin-card-acoes{display:flex;gap:6px;margin-top:10px;}
+  .btn-sm{padding:5px 14px;border-radius:999px;font-size:12px;font-family:'Jost',sans-serif;cursor:pointer;border:.5px solid var(--borda);background:var(--branco);color:var(--verde);}
+  .btn-sm:hover{background:var(--verde-claro);}
+  .btn-sm.danger{border-color:#ffb3b3;color:#c0392b;}
+  .btn-sm.danger:hover{background:#fff0f0;}
+
+  /* PEDIDOS ADMIN */
+  .pedidos-admin-list{display:flex;flex-direction:column;gap:12px;}
+  .pa-card{background:var(--branco);border:.5px solid var(--borda);border-radius:14px;padding:1rem 1.25rem;}
+  .pa-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+  .pa-nome{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:var(--verde-escuro);}
+  .pa-info{font-size:12px;color:var(--muted);margin-top:2px;font-weight:300;}
+  .pa-status-sel{padding:6px 12px;border:.5px solid var(--borda);border-radius:8px;font-size:12px;font-family:'Jost',sans-serif;color:var(--verde-escuro);background:var(--branco);}
+  .pa-notif-btn{padding:6px 14px;border:.5px solid var(--verde);border-radius:999px;font-size:12px;font-family:'Jost',sans-serif;color:var(--verde);background:var(--branco);cursor:pointer;margin-top:8px;}
+  .pa-notif-btn:hover{background:var(--verde-claro);}
+
+  /* MODAL */
+  .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;align-items:center;justify-content:center;}
+  .modal-bg.open{display:flex;}
+  .modal{background:var(--branco);border-radius:20px;padding:2rem;width:90%;max-width:500px;max-height:90vh;overflow-y:auto;}
+  .modal-titulo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--verde-escuro);margin-bottom:1.2rem;}
+  .modal-acoes{display:flex;gap:10px;margin-top:1rem;}
+
+  /* SENHA */
+  .senha-overlay{display:none;position:fixed;inset:0;background:rgba(8,80,65,.92);z-index:400;align-items:center;justify-content:center;}
+  .senha-overlay.open{display:flex;}
+  .senha-box{background:var(--branco);border-radius:20px;padding:2.5rem;width:90%;max-width:380px;text-align:center;}
+  .senha-titulo{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:var(--verde-escuro);margin-bottom:.5rem;}
+
+  /* NOTIF TOAST */
+  .toast{position:fixed;top:80px;right:20px;background:var(--verde);color:#fff;padding:12px 20px;border-radius:12px;font-size:13px;z-index:300;opacity:0;transition:opacity .3s;pointer-events:none;max-width:280px;}
+  .toast.show{opacity:1;}
+
+  footer{text-align:center;padding:2rem;border-top:.5px solid var(--borda);margin-top:3rem;}
+  .footer-logo{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:var(--dourado);letter-spacing:5px;}
+  .footer-sub{font-size:10px;color:var(--verde);letter-spacing:3px;font-weight:300;margin-top:2px;}
+  .footer-copy{font-size:12px;color:var(--muted);margin-top:10px;font-weight:300;}
+
+  @media(max-width:600px){
+    header{padding:1rem 1.2rem;}
+    .hero h1{font-size:32px;}
+    main{padding:2rem 1rem;}
+    .detalhe-wrap{grid-template-columns:1fr;}
+    .pag-opcoes{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- SENHA ADMIN -->
+<div class="senha-overlay" id="senha-overlay">
+  <div class="senha-box">
+    <div class="senha-titulo">Área Admin</div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:1.5rem;font-weight:300;">Digite a senha para acessar</p>
+    <div class="campo"><input type="password" id="senha-input" placeholder="Senha" onkeydown="if(event.key==='Enter')verificarSenha()"/></div>
+    <button class="btn-full" onclick="verificarSenha()">Entrar</button>
+    <button class="back" style="margin-top:12px;display:block;width:100%;justify-content:center;" onclick="fecharSenha()">Cancelar</button>
+  </div>
+</div>
+
+<!-- MODAL PRODUTO -->
+<div class="modal-bg" id="modal-produto">
+  <div class="modal">
+    <div class="modal-titulo" id="modal-titulo">Novo produto</div>
+    <input type="hidden" id="prod-id"/>
+    <div class="campo"><label>Nome do convite</label><input type="text" id="prod-nome" placeholder="Ex: Jardim Romântico"/></div>
+    <div class="campo">
+      <label>Categoria</label>
+      <select id="prod-cat">
+        <option value="casamento">Casamento</option>
+        <option value="aniversario">Aniversário</option>
+        <option value="formatura">Formatura</option>
+        <option value="infantil">Infantil</option>
+        <option value="corporativo">Corporativo</option>
+      </select>
+    </div>
+    <div class="campo"><label>Descrição</label><textarea id="prod-desc" placeholder="Descreva o convite..."></textarea></div>
+    <div class="campo"><label>Preço (ex: R$ 69,90)</label><input type="text" id="prod-preco" placeholder="R$ 0,00"/></div>
+    <div class="campo">
+      <label>Imagem (URL ou emoji)</label>
+      <input type="text" id="prod-img" placeholder="Cole a URL da imagem ou use um emoji 🌸"/>
+      <p style="font-size:11px;color:var(--muted);margin-top:4px;font-weight:300;">Tamanho ideal: 1080×1920px (proporção 9:16)</p>
+    </div>
+    <div class="modal-acoes">
+      <button class="btn-full" onclick="salvarProduto()">Salvar</button>
+      <button class="btn-full" style="background:var(--cinza);color:var(--verde);border:.5px solid var(--borda);" onclick="fecharModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="logo-wrap" onclick="goPage('pg-catalogo')">
+    <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+      <rect x="2" y="8" width="34" height="24" rx="4" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.2"/>
+      <path d="M2 13 L19 24 L36 13" stroke="#1D9E75" stroke-width="1.2" fill="none"/>
+      <circle cx="19" cy="21" r="7" fill="#1D9E75"/>
+      <circle cx="19" cy="21" r="5" fill="none" stroke="#9FE1CB" stroke-width="0.8"/>
+      <text x="19" y="25" text-anchor="middle" font-family="Georgia,serif" font-size="8" font-weight="700" fill="#FAC775">N</text>
+      <line x1="19" y1="9" x2="19" y2="12" stroke="#EF9F27" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="19" y1="30" x2="19" y2="33" stroke="#EF9F27" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="7" y1="21" x2="10" y2="21" stroke="#EF9F27" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="28" y1="21" x2="31" y2="21" stroke="#EF9F27" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <div class="logo-nome">NOOR</div>
+      <div class="logo-sub">CONVITES DIGITAIS</div>
+    </div>
+  </div>
+  <nav>
+    <button class="nav-btn" onclick="goPage('pg-catalogo')">Catálogo</button>
+    <button class="nav-btn" onclick="goPage('pg-meus-pedidos')">Meus pedidos</button>
+    <button class="nav-btn admin" onclick="abrirAdmin()">⚙ Admin</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div id="hero-section">
+  <div class="hero">
+    <div class="hero-tag">✦ convites feitos com luz e intenção</div>
+    <h1>Momentos especiais<br>merecem <span>convites únicos</span></h1>
+    <p>Convites digitais personalizados para casamentos, aniversários, formaturas e muito mais.</p>
+    <div class="hero-cta">
+      <button class="btn-main" onclick="goPage('pg-catalogo')">Ver catálogo</button>
+      <button class="btn-ghost" onclick="goPage('pg-meus-pedidos')">Acompanhar pedido</button>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- CATÁLOGO -->
+  <div class="page active" id="pg-catalogo">
+    <div class="filtros" id="filtros">
+      <button class="filtro active" data-cat="todos">Todos</button>
+      <button class="filtro" data-cat="casamento">Casamento</button>
+      <button class="filtro" data-cat="aniversario">Aniversário</button>
+      <button class="filtro" data-cat="formatura">Formatura</button>
+      <button class="filtro" data-cat="infantil">Infantil</button>
+      <button class="filtro" data-cat="corporativo">Corporativo</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <!-- DETALHE -->
+  <div class="page" id="pg-detalhe">
+    <button class="back" onclick="goPage('pg-catalogo')">← Voltar ao catálogo</button>
+    <div class="detalhe-wrap">
+      <div class="detalhe-img" id="d-img"></div>
+      <div>
+        <div class="detalhe-nome" id="d-nome"></div>
+        <div class="detalhe-desc" id="d-desc"></div>
+        <div class="detalhe-preco" id="d-preco"></div>
+      </div>
+    </div>
+    <hr class="divider"/>
+    <div class="sec-titulo">Informações do pedido</div>
+    <div class="campo"><label>Seu nome</label><input type="text" placeholder="Nome completo" id="f-nome"/></div>
+    <div class="campo"><label>WhatsApp</label><input type="text" placeholder="(11) 99999-9999" id="f-wpp"/></div>
+    <div class="campo"><label>E-mail</label><input type="text" placeholder="seuemail@email.com" id="f-email"/></div>
+    <div class="campo"><label>Detalhes do convite</label><textarea placeholder="Ex: nomes, data, local, cores preferidas..." id="f-det"></textarea></div>
+    <button class="btn-full" onclick="irParaPagamento()">🔒 Ir para pagamento</button>
+  </div>
+
+  <!-- PAGAMENTO -->
+  <div class="page" id="pg-pagamento">
+    <button class="back" onclick="goPage('pg-detalhe')">← Voltar</button>
+    <div class="sec-titulo">Escolha a forma de pagamento</div>
+
+    <div class="pag-opcoes">
+      <div class="pag-opt" id="opt-pix" onclick="selecionarPag('pix')">
+        <div class="pag-icon">📱</div>
+        <div class="pag-label">PIX</div>
+        <div class="pag-sub">Aprovação manual · Rápido</div>
+      </div>
+      <div class="pag-opt" id="opt-cartao" onclick="selecionarPag('cartao')">
+        <div class="pag-icon">💳</div>
+        <div class="pag-label">Cartão de crédito</div>
+        <div class="pag-sub">Via Mercado Pago · Parcele</div>
+      </div>
+    </div>
+
+    <!-- PIX -->
+    <div class="pag-box active" id="box-pix">
+      <div class="pix-box">
+        <div class="pix-label">valor do pedido</div>
+        <div class="pix-valor" id="pix-valor"></div>
+        <div style="font-size:48px;margin:12px 0;">📱</div>
+        <div class="pix-label">chave PIX</div>
+        <div class="pix-chave" id="pix-chave-val">noorconvitesdigitais@email.com</div>
+        <button class="btn-copiar" onclick="copiarPix()">Copiar chave</button>
+      </div>
+      <p style="font-size:13px;color:var(--muted);text-align:center;line-height:1.7;margin-bottom:16px;font-weight:300;">
+        Após pagar, envie o comprovante pelo WhatsApp.<br>Confirmaremos e seu pedido entra em produção! 🌿
+      </p>
+      <button class="btn-full" onclick="confirmarPedido('pix')">✓ Já paguei — confirmar pedido</button>
+    </div>
+
+    <!-- CARTÃO -->
+    <div class="pag-box" id="box-cartao">
+      <div class="mp-box">
+        <div class="pix-label">valor do pedido</div>
+        <div class="mp-valor" id="mp-valor"></div>
+        <div style="font-size:48px;margin:12px 0;">💳</div>
+        <div class="mp-info">Você será redirecionada para o<br><strong>Mercado Pago</strong> para concluir o pagamento com segurança.<br>Parcele em até 12x!</div>
+      </div>
+      <p style="font-size:13px;color:var(--muted);text-align:center;line-height:1.7;margin-bottom:16px;font-weight:300;">
+        Após o pagamento ser aprovado, você receberá a confirmação por e-mail.
+      </p>
+      <button class="btn-full btn-dourado" onclick="confirmarPedido('cartao')">💳 Pagar com Mercado Pago</button>
+    </div>
+  </div>
+
+  <!-- MEUS PEDIDOS -->
+  <div class="page" id="pg-meus-pedidos">
+    <button class="back" onclick="goPage('pg-catalogo')">← Voltar ao catálogo</button>
+    <div class="sec-titulo">Meus pedidos</div>
+    <div class="campo"><label>E-mail ou WhatsApp</label><input type="text" placeholder="seuemail@email.com" id="busca-pedido"/></div>
+    <button class="btn-full" style="margin-bottom:1.5rem;" onclick="buscarPedidos()">Buscar pedidos</button>
+    <div id="lista-pedidos"></div>
+  </div>
+
+  <!-- STATUS PEDIDO -->
+  <div class="page" id="pg-status">
+    <button class="back" onclick="goPage('pg-meus-pedidos')">← Meus pedidos</button>
+    <div class="sec-titulo">Acompanhamento do pedido</div>
+    <div id="status-detalhe"></div>
+    <hr class="divider"/>
+    <div id="status-track"></div>
+    <div id="avaliacao-area"></div>
+  </div>
+
+  <!-- ADMIN -->
+  <div class="page" id="pg-admin">
+    <div class="admin-header">
+      <div>
+        <div class="admin-title">⚙ Painel Admin — Noor</div>
+        <div style="font-size:12px;color:var(--dourado);font-weight:300;margin-top:2px;">Gerencie produtos e pedidos</div>
+      </div>
+      <button class="btn-full btn-dourado" style="width:auto;margin:0;" onclick="abrirModal()">+ Novo produto</button>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="atab active" onclick="mudarAbaAdmin('produtos',this)">🎨 Produtos</button>
+      <button class="atab" onclick="mudarAbaAdmin('pedidos',this)">📦 Pedidos</button>
+      <button class="atab" onclick="mudarAbaAdmin('config',this)">⚙ Configurações</button>
+    </div>
+
+    <!-- ABA PRODUTOS -->
+    <div id="aba-produtos">
+      <div class="admin-grid" id="admin-grid"></div>
+    </div>
+
+    <!-- ABA PEDIDOS -->
+    <div id="aba-pedidos" style="display:none;">
+      <div class="pedidos-admin-list" id="pedidos-admin-list"></div>
+    </div>
+
+    <!-- ABA CONFIG -->
+    <div id="aba-config" style="display:none;">
+      <div class="sec-titulo">Configurações de pagamento</div>
+      <div class="campo"><label>Chave PIX</label><input type="text" id="cfg-pix" placeholder="email, CPF ou telefone"/></div>
+      <div class="campo"><label>Public Key Mercado Pago</label><input type="text" id="cfg-mp-key" placeholder="APP_USR-..."/></div>
+      <div class="campo"><label>Link de pagamento Mercado Pago</label><input type="text" id="cfg-mp-link" placeholder="https://mpago.la/..."/></div>
+      <hr class="divider"/>
+      <div class="sec-titulo">Configurações de notificação</div>
+      <div class="campo"><label>WhatsApp para receber pedidos</label><input type="text" id="cfg-wpp" placeholder="5511917452025"/></div>
+      <div class="campo"><label>Senha do painel admin</label><input type="password" id="cfg-senha" placeholder="Nova senha"/></div>
+      <button class="btn-full" onclick="salvarConfig()">Salvar configurações</button>
+    </div>
+
+    <hr class="divider"/>
+    <button class="back" onclick="goPage('pg-catalogo')">← Voltar ao site</button>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-logo">NOOR</div>
+  <div class="footer-sub">CONVITES DIGITAIS</div>
+  <div class="footer-copy">© 2026 Noor Convites Digitais · Feito com luz e intenção ✦</div>
+</footer>
+
+<script>
+// ── CONFIGURAÇÕES ──────────────────────────────
+const CFG_PADRAO = {
+  pix: 'noorconvitesdigitais@email.com',
+  mpLink: 'https://mpago.la/seulink',
+  wpp: '5511917452025',
+  senha: 'noor2026'
+};
+
+function getCfg(){ return JSON.parse(localStorage.getItem('noor_cfg')||JSON.stringify(CFG_PADRAO)); }
+function setCfg(c){ localStorage.setItem('noor_cfg',JSON.stringify(c)); }
+
+// ── PRODUTOS ───────────────────────────────────
+const PRODUTOS_PADRAO = [
+  {id:1,cat:'casamento',nome:'Jardim Romântico',emoji:'🌸',desc:'Floral delicado com aquarela, perfeito para casamentos ao ar livre.',preco:'R$ 69,90'},
+  {id:2,cat:'casamento',nome:'Clássico e Dourado',emoji:'💍',desc:'Elegância atemporal com detalhes em dourado. Ideal para cerimônias formais.',preco:'R$ 79,90'},
+  {id:3,cat:'casamento',nome:'Rústico Provençal',emoji:'🕯️',desc:'Linho, lavanda e rústico chique. Para casamentos intimistas.',preco:'R$ 69,90'},
+  {id:4,cat:'aniversario',nome:'Botânico Moderno',emoji:'🌿',desc:'Design contemporâneo com folhagens para aniversários com estilo.',preco:'R$ 49,90'},
+  {id:5,cat:'aniversario',nome:'Festa em Rosa',emoji:'🎉',desc:'Vibrante e alegre. Perfeito para festas femininas.',preco:'R$ 49,90'},
+  {id:6,cat:'formatura',nome:'Formatura Sofisticada',emoji:'🎓',desc:'Arte exclusiva para esse momento especial da sua vida.',preco:'R$ 59,90'},
+  {id:7,cat:'infantil',nome:'Mundo Encantado',emoji:'🦄',desc:'Unicórnios, arco-íris e magia para a festa dos sonhos!',preco:'R$ 44,90'},
+  {id:8,cat:'infantil',nome:'Fazendinha Feliz',emoji:'🐄',desc:'Temática rural fofíssima para chá de bebê ou 1 aninho.',preco:'R$ 44,90'},
+];
+function getProdutos(){ return JSON.parse(localStorage.getItem('noor_produtos')||JSON.stringify(PRODUTOS_PADRAO)); }
+function setProdutos(p){ localStorage.setItem('noor_produtos',JSON.stringify(p)); }
+
+// ── PEDIDOS ────────────────────────────────────
+const PEDIDOS_PADRAO = [
+  {id:'#2847',produto:'Jardim Romântico',cliente:'Maria Silva',wpp:'11999990000',email:'maria@email.com',det:'Noivos: Maria & João · 15/08/2026',status:2,data:'10/05/2026',preco:'R$ 69,90',pag:'pix'},
+  {id:'#2901',produto:'Mundo Encantado',cliente:'Ana Costa',wpp:'11988880000',email:'ana@email.com',det:'Festa da Isabela · tema unicórnio · rosa e lilás',status:5,data:'18/05/2026',preco:'R$ 44,90',pag:'cartao'},
+];
+function getPedidos(){ return JSON.parse(localStorage.getItem('noor_pedidos')||JSON.stringify(PEDIDOS_PADRAO)); }
+function setPedidos(p){ localStorage.setItem('noor_pedidos',JSON.stringify(p)); }
+
+const STATUS_LIST = [
+  {label:'Aguardando pagamento',desc:'Pedido criado, pagamento ainda não confirmado.',icon:'⏳'},
+  {label:'Pago — aguardando confirmação',desc:'Pagamento recebido! Estamos verificando.',icon:'✓'},
+  {label:'Em produção',desc:'Seu convite está sendo criado com carinho.',icon:'✏️'},
+  {label:'Na reta final',desc:'Finalizando os últimos detalhes.',icon:'✨'},
+  {label:'Aguardando sua revisão',desc:'Pronto! Confirme se está tudo certo.',icon:'👁'},
+  {label:'Entregue',desc:'Convite entregue. Esperamos que tenha amado! 🎉',icon:'🎁'},
+];
+
+let catAtual='todos', produtoAtual=null, estrelasSel=0, pagAtual='pix';
+
+// ── RENDER CATÁLOGO ────────────────────────────
+function isUrl(v){ return v&&(v.startsWith('http')||v.startsWith('data:')); }
+
+function placeholderCard(p){
+  return `<div class="card-placeholder">
+    <span>${p.emoji||'🌸'}</span>
+    <div style="font-weight:400;color:var(--verde-medio);">${p.nome}</div>
+    <small>1080 × 1920 px</small>
+  </div>`;
+}
+
+function renderGrid(){
+  const todos=getProdutos();
+  const lista=catAtual==='todos'?todos:todos.filter(p=>p.cat===catAtual);
+  document.getElementById('grid').innerHTML=lista.length?lista.map(p=>`
+    <div class="card" onclick="abrirDetalhe(${p.id})">
+      <div class="card-img">${isUrl(p.emoji)?`<img src="${p.emoji}" alt="${p.nome}"/>`:placeholderCard(p)}</div>
+      <div class="card-body">
+        <div class="card-cat">${p.cat}</div>
+        <div class="card-nome">${p.nome}</div>
+        <div class="card-preco">${p.preco}</div>
+      </div>
+    </div>`).join(''):'<p style="color:var(--muted);font-size:14px;">Nenhum produto nesta categoria.</p>';
+}
+
+document.getElementById('filtros').addEventListener('click',e=>{
+  const f=e.target.closest('.filtro');if(!f)return;
+  document.querySelectorAll('.filtro').forEach(x=>x.classList.remove('active'));
+  f.classList.add('active');catAtual=f.dataset.cat;renderGrid();
+});
+
+// ── NAVEGAÇÃO ──────────────────────────────────
+function goPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('hero-section').style.display=id==='pg-catalogo'?'block':'none';
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='pg-admin')renderAdmin();
+  if(id==='pg-catalogo')renderGrid();
+}
+
+function abrirDetalhe(id){
+  const todos=getProdutos();
+  produtoAtual=todos.find(p=>p.id===id);
+  const imgEl=document.getElementById('d-img');
+  imgEl.innerHTML=isUrl(produtoAtual.emoji)?`<img src="${produtoAtual.emoji}" alt="${produtoAtual.nome}"/>`:
+    `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--verde-medio);font-size:13px;text-align:center;padding:16px;height:100%;">
+      <span style="font-size:48px;">${produtoAtual.emoji||'🌸'}</span>
+      <div>${produtoAtual.nome}</div><small style="color:var(--borda);">1080 × 1920 px</small></div>`;
+  document.getElementById('d-nome').textContent=produtoAtual.nome;
+  document.getElementById('d-desc').textContent=produtoAtual.desc;
+  document.getElementById('d-preco').textContent=produtoAtual.preco;
+  goPage('pg-detalhe');
+}
+
+// ── PAGAMENTO ──────────────────────────────────
+function irParaPagamento(){
+  const nome=document.getElementById('f-nome').value.trim();
+  const wpp=document.getElementById('f-wpp').value.trim();
+  const email=document.getElementById('f-email').value.trim();
+  if(!nome||!wpp||!email){toast('Preencha todos os campos 😊');return;}
+  const cfg=getCfg();
+  document.getElementById('pix-valor').textContent=produtoAtual.preco;
+  document.getElementById('mp-valor').textContent=produtoAtual.preco;
+  document.getElementById('pix-chave-val').textContent=cfg.pix||'noorconvitesdigitais@email.com';
+  selecionarPag('pix');
+  goPage('pg-pagamento');
+}
+
+function selecionarPag(tipo){
+  pagAtual=tipo;
+  document.getElementById('opt-pix').classList.toggle('selected',tipo==='pix');
+  document.getElementById('opt-cartao').classList.toggle('selected',tipo==='cartao');
+  document.getElementById('box-pix').classList.toggle('active',tipo==='pix');
+  document.getElementById('box-cartao').classList.toggle('active',tipo==='cartao');
+}
+
+function copiarPix(){
+  const chave=document.getElementById('pix-chave-val').textContent;
+  navigator.clipboard.writeText(chave).catch(()=>{});
+  const b=document.querySelector('.btn-copiar');
+  b.textContent='✓ Copiado!';setTimeout(()=>{b.textContent='Copiar chave';},2000);
+}
+
+async function confirmarPedido(tipo){
+  const cfg=getCfg();
+  const nome=document.getElementById('f-nome').value.trim();
+  const wpp=document.getElementById('f-wpp').value.trim();
+  const email=document.getElementById('f-email').value.trim();
+  const det=document.getElementById('f-det').value.trim();
+  const prod=produtoAtual;
+  const pedidoId='#'+Math.floor(1000+Math.random()*9000);
+  const data=new Date().toLocaleDateString('pt-BR');
+
+  // salvar pedido
+  const pedidos=getPedidos();
+  pedidos.push({id:pedidoId,produto:prod.nome,cliente:nome,wpp,email,det,status:tipo==='cartao'?1:0,data,preco:prod.preco,pag:tipo});
+  setPedidos(pedidos);
+
+  const msg=`🌿 *Novo Pedido — Noor Convites Digitais*\n\n`
+    +`📋 *Pedido:* ${pedidoId}\n📅 *Data:* ${data}\n\n`
+    +`🎨 *Produto:* ${prod.nome}\n💰 *Valor:* ${prod.preco}\n💳 *Pagamento:* ${tipo==='pix'?'PIX':'Cartão'}\n\n`
+    +`👤 *Cliente:* ${nome}\n📱 *WhatsApp:* ${wpp}\n📧 *E-mail:* ${email}\n\n`
+    +`📝 *Detalhes:* ${det||'Não informado'}`;
+
+  // WhatsApp
+  const waMensagem=encodeURIComponent(
+    `Olá! Acabei de fazer o pedido ${pedidoId} no site da Noor.\n\n`
+    +`Produto: ${prod.nome} (${prod.preco})\nForma de pagamento: ${tipo==='pix'?'PIX':'Cartão de crédito'}\n\n`
+    +(tipo==='pix'?'Segue o comprovante do PIX!':'Pagamento realizado via Mercado Pago.')
+  );
+
+  if(tipo==='cartao'){
+    const mpLink=cfg.mpLink||'https://mpago.la/seulink';
+    window.open(mpLink,'_blank');
+  }
+  window.open(`https://wa.me/${cfg.wpp||'5511917452025'}?text=${waMensagem}`,'_blank');
+  toast(`Pedido ${pedidoId} registrado! 🌿`);
+  setTimeout(()=>goPage('pg-catalogo'),2000);
+}
+
+// ── MEUS PEDIDOS ───────────────────────────────
+function buscarPedidos(){
+  const busca=document.getElementById('busca-pedido').value.trim().toLowerCase();
+  const todos=getPedidos();
+  const encontrados=busca?todos.filter(p=>p.email?.toLowerCase().includes(busca)||p.wpp?.includes(busca)):todos;
+  if(!encontrados.length){document.getElementById('lista-pedidos').innerHTML='<p style="color:var(--muted);font-size:14px;">Nenhum pedido encontrado.</p>';return;}
+  document.getElementById('lista-pedidos').innerHTML=encontrados.map(p=>`
+    <div class="pedido-card" onclick='verStatus(${JSON.stringify(p)})'>
+      <div class="pedido-top">
+        <div>
+          <div class="pedido-nome">${p.produto}</div>
+          <div class="pedido-info">Pedido ${p.id} · ${p.data} · ${p.preco}</div>
+        </div>
+        <span class="badge ${p.status>=5?'badge-dourado':p.status>=2?'badge-azul':'badge-verde'}">${STATUS_LIST[p.status].label}</span>
+      </div>
+    </div>`).join('');
+}
+
+function verStatus(p){
+  document.getElementById('status-detalhe').innerHTML=`
+    <div style="margin-bottom:1rem;">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--verde-escuro);">${p.produto}</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px;font-weight:300;">Pedido ${p.id} · ${p.data} · ${p.preco} · ${p.pag==='cartao'?'Cartão':'PIX'}</div>
+    </div>`;
+  document.getElementById('status-track').innerHTML=STATUS_LIST.map((s,i)=>`
+    <div class="status-item">
+      <div class="status-dot ${i<p.status?'dot-feito':i===p.status?'dot-atual':'dot-pendente'}">${i<p.status?'✓':s.icon}</div>
+      <div>
+        <div class="status-nome ${i>p.status?'muted':''}">${s.label}</div>
+        ${i===p.status?`<div class="status-desc">${s.desc}</div>`:''}
+      </div>
+    </div>`).join('');
+  const av=document.getElementById('avaliacao-area');
+  if(p.status>=5){
+    estrelasSel=0;
+    av.innerHTML=`<hr class="divider"/>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--verde-escuro);margin-bottom:8px;">Avalie seu pedido</div>
+      <div class="estrelas">${[1,2,3,4,5].map(n=>`<span class="estrela" data-n="${n}" onclick="selecionarEstrela(${n})">★</span>`).join('')}</div>
+      <div class="campo" style="margin-top:8px;"><label>Comentário</label><textarea id="comentario" placeholder="Conte como foi..."></textarea></div>
+      <button class="btn-full" onclick="enviarAvaliacao()">Enviar avaliação</button>`;
+  }else{av.innerHTML='';}
+  goPage('pg-status');
+}
+
+function selecionarEstrela(n){
+  estrelasSel=n;
+  document.querySelectorAll('.estrela').forEach(s=>s.classList.toggle('on',parseInt(s.dataset.n)<=n));
+}
+function enviarAvaliacao(){
+  if(!estrelasSel){toast('Selecione pelo menos uma estrela 🌟');return;}
+  document.getElementById('avaliacao-area').innerHTML=`
+    <div style="margin-top:1rem;text-align:center;padding:1.5rem;background:var(--verde-claro);border-radius:12px;color:var(--verde);font-weight:300;">
+      ✦ Avaliação enviada. Muito obrigada! 🌿
+    </div>`;
+}
+
+// ── ADMIN ──────────────────────────────────────
+function abrirAdmin(){
+  document.getElementById('senha-overlay').classList.add('open');
+  setTimeout(()=>document.getElementById('senha-input').focus(),100);
+}
+function fecharSenha(){
+  document.getElementById('senha-overlay').classList.remove('open');
+  document.getElementById('senha-input').value='';
+}
+function verificarSenha(){
+  const cfg=getCfg();
+  if(document.getElementById('senha-input').value===(cfg.senha||'noor2026')){
+    fecharSenha();goPage('pg-admin');
+  }else{toast('Senha incorreta ❌');document.getElementById('senha-input').value='';}
+}
+
+function mudarAbaAdmin(aba,el){
+  ['produtos','pedidos','config'].forEach(a=>{
+    document.getElementById('aba-'+a).style.display=a===aba?'block':'none';
+  });
+  document.querySelectorAll('.atab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  if(aba==='pedidos')renderPedidosAdmin();
+  if(aba==='config')carregarConfig();
+}
+
+function renderAdmin(){
+  const todos=getProdutos();
+  document.getElementById('admin-grid').innerHTML=todos.map(p=>`
+    <div class="admin-card">
+      <div class="admin-card-img">${isUrl(p.emoji)?`<img src="${p.emoji}" alt="${p.nome}"/>`:
+        `<div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--verde-medio);font-size:11px;text-align:center;padding:8px;">
+          <span style="font-size:28px;">${p.emoji||'🌸'}</span><small>1080×1920</small></div>`}</div>
+      <div class="admin-card-body">
+        <div class="admin-card-nome">${p.nome}</div>
+        <div class="admin-card-info">${p.cat} · ${p.preco}</div>
+        <div class="admin-card-acoes">
+          <button class="btn-sm" onclick="editarProduto(${p.id})">✏ Editar</button>
+          <button class="btn-sm danger" onclick="excluirProduto(${p.id})">✕</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderPedidosAdmin(){
+  const todos=getPedidos();
+  document.getElementById('pedidos-admin-list').innerHTML=todos.length?todos.map((p,idx)=>`
+    <div class="pa-card">
+      <div class="pa-top">
+        <div>
+          <div class="pa-nome">${p.produto} <span style="font-size:12px;color:var(--muted);">${p.id}</span></div>
+          <div class="pa-info">👤 ${p.cliente} · 📱 ${p.wpp} · ${p.data} · ${p.preco} · ${p.pag==='cartao'?'💳 Cartão':'📱 PIX'}</div>
+          ${p.det?`<div class="pa-info" style="margin-top:4px;">📝 ${p.det}</div>`:''}
+        </div>
+        <span class="badge ${p.status>=5?'badge-dourado':p.status>=2?'badge-azul':'badge-verde'}">${STATUS_LIST[p.status].label}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <select class="pa-status-sel" id="sel-${idx}" onchange="atualizarStatus(${idx},this.value)">
+          ${STATUS_LIST.map((s,i)=>`<option value="${i}" ${i===p.status?'selected':''}>${s.label}</option>`).join('')}
+        </select>
+        <button class="pa-notif-btn" onclick="notificarCliente(${idx})">📲 Notificar cliente</button>
+      </div>
+    </div>`).join(''):'<p style="color:var(--muted);font-size:14px;">Nenhum pedido ainda.</p>';
+}
+
+function atualizarStatus(idx,novoStatus){
+  const pedidos=getPedidos();
+  pedidos[idx].status=parseInt(novoStatus);
+  setPedidos(pedidos);
+  toast(`Status atualizado: ${STATUS_LIST[novoStatus].label}`);
+  renderPedidosAdmin();
+}
+
+function notificarCliente(idx){
+  const pedidos=getPedidos();
+  const p=pedidos[idx];
+  const s=STATUS_LIST[p.status];
+  const msg=encodeURIComponent(
+    `Olá, ${p.cliente}! 🌿\n\n`
+    +`Atualização do seu pedido *${p.id}* — *${p.produto}*:\n\n`
+    +`📌 *${s.label}*\n${s.desc}\n\n`
+    +`Qualquer dúvida, estamos à disposição!\n— Noor Convites Digitais ✦`
+  );
+  window.open(`https://wa.me/${p.wpp}?text=${msg}`,'_blank');
+  toast(`Notificação enviada para ${p.cliente}! 📲`);
+}
+
+// ── MODAL PRODUTO ──────────────────────────────
+function abrirModal(id=null){
+  document.getElementById('modal-titulo').textContent=id?'Editar produto':'Novo produto';
+  document.getElementById('prod-id').value=id||'';
+  if(id){
+    const p=getProdutos().find(x=>x.id===id);
+    document.getElementById('prod-nome').value=p.nome;
+    document.getElementById('prod-cat').value=p.cat;
+    document.getElementById('prod-desc').value=p.desc;
+    document.getElementById('prod-preco').value=p.preco;
+    document.getElementById('prod-img').value=p.emoji||'';
+  }else{
+    ['prod-nome','prod-desc','prod-preco','prod-img'].forEach(i=>document.getElementById(i).value='');
+    document.getElementById('prod-cat').value='casamento';
+  }
+  document.getElementById('modal-produto').classList.add('open');
+}
+function editarProduto(id){abrirModal(id);}
+function fecharModal(){document.getElementById('modal-produto').classList.remove('open');}
+
+function salvarProduto(){
+  const nome=document.getElementById('prod-nome').value.trim();
+  const cat=document.getElementById('prod-cat').value;
+  const desc=document.getElementById('prod-desc').value.trim();
+  const preco=document.getElementById('prod-preco').value.trim();
+  const emoji=document.getElementById('prod-img').value.trim()||'🌸';
+  const id=document.getElementById('prod-id').value;
+  if(!nome||!desc||!preco){toast('Preencha todos os campos');return;}
+  let todos=getProdutos();
+  if(id){
+    todos=todos.map(p=>p.id===parseInt(id)?{...p,nome,cat,desc,preco,emoji}:p);
+    toast('Produto atualizado! ✓');
+  }else{
+    const newId=todos.length?Math.max(...todos.map(p=>p.id))+1:1;
+    todos.push({id:newId,cat,nome,emoji,desc,preco});
+    toast('Produto adicionado! ✓');
+  }
+  setProdutos(todos);fecharModal();renderAdmin();
+}
+
+function excluirProduto(id){
+  if(!confirm('Excluir este produto?'))return;
+  setProdutos(getProdutos().filter(p=>p.id!==id));
+  renderAdmin();toast('Produto removido.');
+}
+
+// ── CONFIG ─────────────────────────────────────
+function carregarConfig(){
+  const cfg=getCfg();
+  document.getElementById('cfg-pix').value=cfg.pix||'';
+  document.getElementById('cfg-mp-link').value=cfg.mpLink||'';
+  document.getElementById('cfg-wpp').value=cfg.wpp||'';
+  document.getElementById('cfg-senha').value='';
+}
+function salvarConfig(){
+  const cfg=getCfg();
+  cfg.pix=document.getElementById('cfg-pix').value.trim()||cfg.pix;
+  cfg.mpLink=document.getElementById('cfg-mp-link').value.trim()||cfg.mpLink;
+  cfg.wpp=document.getElementById('cfg-wpp').value.trim()||cfg.wpp;
+  const novaSenha=document.getElementById('cfg-senha').value.trim();
+  if(novaSenha)cfg.senha=novaSenha;
+  setCfg(cfg);
+  toast('Configurações salvas! ✓');
+}
+
+// ── UTILS ──────────────────────────────────────
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),3000);
+}
+
+renderGrid();
+</script>
+</body>
+</html>
